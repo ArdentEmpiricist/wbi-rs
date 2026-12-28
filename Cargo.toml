@@ -1,6 +1,6 @@
 [package]
 name = "wbi-rs"
-version = "0.1.11"
+version = "0.1.12"
 edition = "2024"
 description = "A Rust library + CLI to fetch, store, visualize, and summarize World Bank indicator data."
 license = "MIT OR Apache-2.0"
@@ -35,17 +35,17 @@ path = "src/bin/wbi-gui.rs"
 online = []
 
 [dependencies]
-anyhow = "1.0.102"
-thiserror = "2.0.18"
+anyhow = "1.0.105"
+thiserror = "2.0.27"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
-reqwest = { version = "0.12.28", default-features = false, features = [
+reqwest = { version = "0.13.5", default-features = false, features = [
     "blocking",
     "json",
-    "rustls-tls",
+    "rustls",
 ] }
 csv = "1.4.0"
-clap = { version = "4.6.1", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Plotters with pure-Rust font path (no system fontconfig) and needed series/backends.
 plotters = { version = "0.3.7", default-features = false, features = [
     "ab_glyph",
@@ -57,22 +57,22 @@ plotters = { version = "0.3.7", default-features = false, features = [
 # Bitmap backend with file output (`BitMapBackend::new`) via the `image` feature
 plotters-bitmap = { version = "0.3.7", features = ["image"] }
 plotters-svg = "0.3.7"
-chrono = { version = "0.4.45", features = ["serde"] }
-regex = "1.12.3"
+chrono = { version = "0.4.46", features = ["serde"] }
+regex = "1.13.2"
 num-format = "0.4.4"
 tempfile = "3.27.0"
 percent-encoding = "2.3.1"
-ahash = "0.8.12"
+ahash = "0.8.17"
 # GUI dependencies
-eframe = "0.34.1"
-egui = "0.34.3"
+eframe = "0.38.1"
+egui = "0.38.1"
 rfd = "0.18"
 dirs = "7.0.0"
-env_logger = "0.11"
+env_logger = "0.11.13"
 
 
 [dev-dependencies]
 assert_cmd = "2.2.2"
 predicates = "3.1.4"
 tempfile = "3.27.0"
-serde_json = "1.0.150"
+serde_json = "1.0.157"
