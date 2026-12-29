@@ -119,7 +119,7 @@ fn test_combo_box_ids() {
     let locale_id = "locale_combo";
     let legend_id = "legend_combo";
     let chart_type_id = "chart_type_combo";
-    
+
     // Ensure all IDs are unique
     assert_ne!(locale_id, legend_id);
     assert_ne!(locale_id, chart_type_id);

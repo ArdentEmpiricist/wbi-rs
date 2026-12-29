@@ -80,20 +80,26 @@ fn test_legend_with_multiple_indicators_country_styles() {
 
     assert!(result.is_ok(), "Chart creation should succeed");
     assert!(path.exists(), "SVG file should be created");
-    
+
     let svg_content = std::fs::read_to_string(&path).unwrap();
     println!("SVG content length: {}", svg_content.len());
-    
+
     // Check if legend contains indicator information
     let has_population = svg_content.contains("Population");
     let has_gdp = svg_content.contains("GDP");
-    
+
     println!("Legend contains 'Population': {}", has_population);
     println!("Legend contains 'GDP': {}", has_gdp);
-    
+
     // With multiple indicators, both should appear in legend
-    assert!(has_population, "Legend should contain 'Population' for multiple indicators");
-    assert!(has_gdp, "Legend should contain 'GDP' for multiple indicators");
+    assert!(
+        has_population,
+        "Legend should contain 'Population' for multiple indicators"
+    );
+    assert!(
+        has_gdp,
+        "Legend should contain 'GDP' for multiple indicators"
+    );
 }
 
 #[test]
@@ -118,17 +124,23 @@ fn test_legend_with_multiple_indicators_no_country_styles() {
 
     assert!(result.is_ok(), "Chart creation should succeed");
     assert!(path.exists(), "SVG file should be created");
-    
+
     let svg_content = std::fs::read_to_string(&path).unwrap();
-    
+
     // Check if legend contains indicator information
     let has_population = svg_content.contains("Population");
     let has_gdp = svg_content.contains("GDP");
-    
+
     println!("Legend contains 'Population': {}", has_population);
     println!("Legend contains 'GDP': {}", has_gdp);
-    
+
     // With multiple indicators, both should appear in legend
-    assert!(has_population, "Legend should contain 'Population' for multiple indicators");
-    assert!(has_gdp, "Legend should contain 'GDP' for multiple indicators");
+    assert!(
+        has_population,
+        "Legend should contain 'Population' for multiple indicators"
+    );
+    assert!(
+        has_gdp,
+        "Legend should contain 'GDP' for multiple indicators"
+    );
 }

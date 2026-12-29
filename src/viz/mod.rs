@@ -305,7 +305,7 @@ where
         } else {
             2
         };
-        
+
         // Use locale-aware formatting
         if prec == 0 {
             // Integer formatting with locale-aware thousands separators

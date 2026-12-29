@@ -59,7 +59,7 @@ struct WbiApp {
     legend_position: LegendPosition,
     plot_kind: PlotKindOption,
     country_styles: bool,
-    
+
     // Custom filenames
     csv_filename: String,
     json_filename: String,
@@ -139,7 +139,7 @@ impl WbiApp {
             legend_position: LegendPosition::Bottom,
             plot_kind: PlotKindOption::Line,
             country_styles: false,
-            
+
             csv_filename: "wbi_data.csv".to_string(),
             json_filename: "wbi_data.json".to_string(),
             plot_filename: "wbi_chart".to_string(),
@@ -235,7 +235,7 @@ impl WbiApp {
         let legend_position = self.legend_position.clone();
         let plot_kind = self.plot_kind.clone();
         let country_styles = self.country_styles;
-        
+
         // Custom filenames
         let csv_filename = self.csv_filename.clone();
         let json_filename = self.json_filename.clone();
@@ -435,11 +435,11 @@ impl eframe::App for WbiApp {
                         ui.checkbox(&mut self.country_styles, "Use country-consistent styling")
                             .on_hover_text("Same countries use consistent colors across different indicators");
                     }
-                    
+
                     // Custom filenames section
                     ui.separator();
                     ui.label("Custom Filenames:");
-                    
+
                     // CSV/JSON filename options
                     match self.export_format {
                         ExportFormat::Csv => {
@@ -469,7 +469,7 @@ impl eframe::App for WbiApp {
                             });
                         }
                     }
-                    
+
                     // Plot filename option (only if creating plot)
                     if self.create_plot {
                         ui.horizontal(|ui| {
